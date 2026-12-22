@@ -10,6 +10,13 @@ dotenv.config();
  */
 const seedAdmin = async () => {
   try {
+    if (!process.env.MONGO_URI) {
+      console.error(
+        'Failed to seed admin: MONGO_URI is missing. Create backend/.env with your MongoDB Atlas connection string first.'
+      );
+      process.exit(1);
+    }
+
     await mongoose.connect(process.env.MONGO_URI);
 
     const adminEmail = process.env.ADMIN_EMAIL || 'admin@foodbridge.org';
