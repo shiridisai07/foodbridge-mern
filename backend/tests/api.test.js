@@ -42,6 +42,15 @@ describe('FoodBridge API - Core Route & Security Tests', () => {
     expect(res.statusCode).toBe(400);
   });
 
+  it('POST /api/auth/login should return 429 after exceeding rate limit', async () => {
+    let lastRes;
+    for (let i = 0; i < 22; i += 1) {
+      lastRes = await request(app).post('/api/auth/login').send({});
+    }
+    expect(lastRes.statusCode).toBe(429);
+    expect(lastRes.body.success).toBe(false);
+  });
+
   it('Protected routes should return 401 when no JWT token is provided', async () => {
     const responses = await Promise.all([
       request(app).get('/api/auth/profile'),
