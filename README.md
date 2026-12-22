@@ -329,14 +329,30 @@ npm run dev
 
 ## Screenshots
 
-The following application screenshots are pending capture and addition:
+- [x] Landing Page — `docs/screenshots/landing-page.png`
+- [x] Donor Dashboard — `docs/screenshots/donor-dashboard.png`
+- [x] Add Donation — `docs/screenshots/add-donation.png`
+- [x] Available Food — `docs/screenshots/available-food.png`
+- [x] Receiver Dashboard — `docs/screenshots/receiver-dashboard.png`
+- [x] Admin Dashboard — `docs/screenshots/admin-dashboard.png`
 
-- [ ] Landing Page — `docs/screenshots/landing-page.png`
-- [ ] Donor Dashboard — `docs/screenshots/donor-dashboard.png`
-- [ ] Add Donation — `docs/screenshots/add-donation.png`
-- [ ] Available Food — `docs/screenshots/available-food.png`
-- [ ] Receiver Dashboard — `docs/screenshots/receiver-dashboard.png`
-- [ ] Admin Dashboard — `docs/screenshots/admin-dashboard.png`
+### Landing Page
+![Landing Page](docs/screenshots/landing-page.png)
+
+### Donor Dashboard
+![Donor Dashboard](docs/screenshots/donor-dashboard.png)
+
+### Add Donation
+![Add Donation](docs/screenshots/add-donation.png)
+
+### Available Food
+![Available Food](docs/screenshots/available-food.png)
+
+### Receiver Dashboard
+![Receiver Dashboard](docs/screenshots/receiver-dashboard.png)
+
+### Admin Dashboard
+![Admin Dashboard](docs/screenshots/admin-dashboard.png)
 
 ---
 
