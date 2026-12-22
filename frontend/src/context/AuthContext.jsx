@@ -22,7 +22,10 @@ export const AuthProvider = ({ children }) => {
         setUser(data.user);
         localStorage.setItem('foodbridge_user', JSON.stringify(data.user));
       } catch {
-        logout();
+        localStorage.removeItem('foodbridge_token');
+        localStorage.removeItem('foodbridge_user');
+        setToken(null);
+        setUser(null);
       } finally {
         setLoading(false);
       }
@@ -38,6 +41,11 @@ export const AuthProvider = ({ children }) => {
     setUser(userData);
   };
 
+  const updateUser = (userData) => {
+    localStorage.setItem('foodbridge_user', JSON.stringify(userData));
+    setUser(userData);
+  };
+
   const logout = () => {
     localStorage.removeItem('foodbridge_token');
     localStorage.removeItem('foodbridge_user');
@@ -46,7 +54,7 @@ export const AuthProvider = ({ children }) => {
   };
 
   return (
-    <AuthContext.Provider value={{ user, token, loading, login, logout }}>
+    <AuthContext.Provider value={{ user, token, loading, login, updateUser, logout }}>
       {children}
     </AuthContext.Provider>
   );

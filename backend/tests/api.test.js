@@ -45,6 +45,7 @@ describe('FoodBridge API - Core Route & Security Tests', () => {
   it('Protected routes should return 401 when no JWT token is provided', async () => {
     const responses = await Promise.all([
       request(app).get('/api/auth/profile'),
+      request(app).put('/api/auth/profile').send({}),
       request(app).post('/api/donations').send({}),
       request(app).get('/api/donations/my-donations'),
       request(app).post('/api/requests').send({}),

@@ -12,8 +12,41 @@ const About = () => {
           </p>
         </div>
 
+        <div className="gallery-grid" style={{ marginBottom: '2.25rem', gridTemplateColumns: 'repeat(3, 1fr)' }}>
+          <div className="gallery-card">
+            <img
+              src="https://images.unsplash.com/photo-1593113598332-cd288d649433?auto=format&fit=crop&w=800&q=80"
+              alt="Volunteers organizing food donations"
+            />
+            <div className="gallery-overlay">
+              <h4>Community Volunteers</h4>
+              <span style={{ fontSize: '0.82rem', opacity: 0.9 }}>Coordinating local pickups</span>
+            </div>
+          </div>
+          <div className="gallery-card">
+            <img
+              src="https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?auto=format&fit=crop&w=800&q=80"
+              alt="Sharing nutritious meals"
+            />
+            <div className="gallery-overlay">
+              <h4>Zero Hunger Mission</h4>
+              <span style={{ fontSize: '0.82rem', opacity: 0.9 }}>Meals reaching families in need</span>
+            </div>
+          </div>
+          <div className="gallery-card">
+            <img
+              src="https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=800&q=80"
+              alt="Fresh surplus produce"
+            />
+            <div className="gallery-overlay">
+              <h4>Fresh &amp; Verified</h4>
+              <span style={{ fontSize: '0.82rem', opacity: 0.9 }}>Tracked expiry &amp; pickup windows</span>
+            </div>
+          </div>
+        </div>
+
         <div className="grid-2" style={{ marginBottom: '2rem' }}>
-          <div className="card">
+          <div className="card card-3d">
             <h3 style={{ marginBottom: '0.75rem', color: 'var(--primary-dark)' }}>
               Our Mission
             </h3>

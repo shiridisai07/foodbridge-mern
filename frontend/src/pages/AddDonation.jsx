@@ -12,6 +12,25 @@ const CATEGORIES = [
   'Other',
 ];
 
+const SAMPLE_PHOTOS = [
+  {
+    label: 'Cooked Meal',
+    url: 'https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=800&q=80',
+  },
+  {
+    label: 'Bakery',
+    url: 'https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=800&q=80',
+  },
+  {
+    label: 'Fresh Produce',
+    url: 'https://images.unsplash.com/photo-1610832958506-aa56368176cf?auto=format&fit=crop&w=800&q=80',
+  },
+  {
+    label: 'Packaged',
+    url: 'https://images.unsplash.com/photo-1586201375761-83865001e31c?auto=format&fit=crop&w=800&q=80',
+  },
+];
+
 const AddDonation = () => {
   const navigate = useNavigate();
   const [formData, setFormData] = useState({
@@ -185,7 +204,7 @@ const AddDonation = () => {
 
             <div className="form-group">
               <label className="form-label" htmlFor="image">
-                Food Image URL (Optional)
+                Food Image URL (Optional — or pick a sample photo below)
               </label>
               <input
                 id="image"
@@ -196,6 +215,28 @@ const AddDonation = () => {
                 value={formData.image}
                 onChange={handleChange}
               />
+              <div className="preset-grid">
+                {SAMPLE_PHOTOS.map((photo) => (
+                  <button
+                    key={photo.label}
+                    type="button"
+                    className={`preset-thumb ${formData.image === photo.url ? 'selected' : ''}`}
+                    onClick={() => setFormData((prev) => ({ ...prev, image: photo.url }))}
+                  >
+                    <img src={photo.url} alt={photo.label} />
+                    <span>{photo.label}</span>
+                  </button>
+                ))}
+              </div>
+              {formData.image && (
+                <div style={{ marginTop: '0.75rem', borderRadius: '10px', overflow: 'hidden', maxHeight: '180px' }}>
+                  <img
+                    src={formData.image}
+                    alt="Selected food preview"
+                    style={{ width: '100%', height: '180px', objectFit: 'cover', display: 'block' }}
+                  />
+                </div>
+              )}
             </div>
 
             <button type="submit" className="btn btn-primary" disabled={loading}>

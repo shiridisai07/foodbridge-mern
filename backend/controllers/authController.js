@@ -119,8 +119,45 @@ const getProfile = async (req, res) => {
   });
 };
 
+/**
+ * @desc    Update currently logged-in user's profile
+ * @route   PUT /api/auth/profile
+ * @access  Private
+ */
+const updateProfile = async (req, res, next) => {
+  try {
+    const { name, phone, address } = req.body;
+
+    if (!name || !phone || !address) {
+      res.status(400);
+      return next(new Error('Name, phone, and address are required.'));
+    }
+
+    const user = await User.findById(req.user._id);
+    if (!user) {
+      res.status(404);
+      return next(new Error('User not found.'));
+    }
+
+    user.name = name.trim();
+    user.phone = phone.trim();
+    user.address = address.trim();
+
+    const updatedUser = await user.save();
+
+    res.status(200).json({
+      success: true,
+      message: 'Profile updated successfully',
+      user: formatUserResponse(updatedUser),
+    });
+  } catch (error) {
+    next(error);
+  }
+};
+
 module.exports = {
   registerUser,
   loginUser,
   getProfile,
+  updateProfile,
 };

@@ -51,50 +51,113 @@ const Home = () => {
             </div>
           </div>
 
-          <div className="hero-card">
-            <h3 style={{ marginBottom: '1rem', color: 'var(--primary-dark)' }}>
-              Live Platform Impact
-            </h3>
-            <div className="grid-2" style={{ gap: '1rem' }}>
-              <div className="card" style={{ background: 'var(--primary-soft)' }}>
-                <div style={{ fontSize: '1.8rem', fontWeight: 800, color: 'var(--primary-dark)' }}>
-                  {stats.totalDonations}
+          <div className="hero-3d-stage">
+            <div className="hero-card-3d">
+              <h3 style={{ marginBottom: '1rem', color: 'var(--primary-dark)' }}>
+                Live Platform Impact
+              </h3>
+              <div className="grid-2" style={{ gap: '1rem' }}>
+                <div className="card" style={{ background: 'var(--primary-soft)' }}>
+                  <div style={{ fontSize: '1.8rem', fontWeight: 800, color: 'var(--primary-dark)' }}>
+                    {stats.totalDonations}
+                  </div>
+                  <div style={{ fontSize: '0.88rem', color: 'var(--text-secondary)' }}>
+                    Total Donations Listed
+                  </div>
                 </div>
-                <div style={{ fontSize: '0.88rem', color: 'var(--text-secondary)' }}>
-                  Total Donations Listed
+                <div className="card" style={{ background: 'var(--primary-soft)' }}>
+                  <div style={{ fontSize: '1.8rem', fontWeight: 800, color: 'var(--primary-dark)' }}>
+                    {stats.availableFood}
+                  </div>
+                  <div style={{ fontSize: '0.88rem', color: 'var(--text-secondary)' }}>
+                    Available Right Now
+                  </div>
+                </div>
+                <div className="card" style={{ background: 'var(--primary-soft)', gridColumn: 'span 2' }}>
+                  <div style={{ fontSize: '1.8rem', fontWeight: 800, color: 'var(--primary-dark)' }}>
+                    {stats.completedDonations}
+                  </div>
+                  <div style={{ fontSize: '0.88rem', color: 'var(--text-secondary)' }}>
+                    Completed Food Rescues
+                  </div>
                 </div>
               </div>
-              <div className="card" style={{ background: 'var(--primary-soft)' }}>
-                <div style={{ fontSize: '1.8rem', fontWeight: 800, color: 'var(--primary-dark)' }}>
-                  {stats.availableFood}
-                </div>
-                <div style={{ fontSize: '0.88rem', color: 'var(--text-secondary)' }}>
-                  Available Right Now
-                </div>
+            </div>
+
+            <div className="hero-photo-strip">
+              <div className="hero-photo-tile">
+                <img
+                  src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=500&q=80"
+                  alt="Fresh cooked meals"
+                />
               </div>
-              <div className="card" style={{ background: 'var(--primary-soft)', gridColumn: 'span 2' }}>
-                <div style={{ fontSize: '1.8rem', fontWeight: 800, color: 'var(--primary-dark)' }}>
-                  {stats.completedDonations}
-                </div>
-                <div style={{ fontSize: '0.88rem', color: 'var(--text-secondary)' }}>
-                  Completed Food Rescues
-                </div>
+              <div className="hero-photo-tile">
+                <img
+                  src="https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?auto=format&fit=crop&w=500&q=80"
+                  alt="Community food sharing"
+                />
+              </div>
+              <div className="hero-photo-tile">
+                <img
+                  src="https://images.unsplash.com/photo-1610832958506-aa56368176cf?auto=format&fit=crop&w=500&q=80"
+                  alt="Fresh fruits and vegetables"
+                />
               </div>
             </div>
           </div>
         </div>
       </section>
 
-      {/* Project Introduction */}
+      {/* Food Categories Gallery */}
       <section className="section" style={{ background: 'var(--surface)' }}>
         <div className="container">
           <div className="section-header">
-            <h2>Why FoodBridge?</h2>
+            <h2>Surplus Food Categories We Rescue</h2>
             <p>
-              Every day, tons of edible food are discarded by restaurants and caterers
-              while local shelters and families struggle to find meals. FoodBridge
-              creates a trusted, real-time digital bridge between donors and receivers.
+              Explore fresh, verified surplus food across categories ready for immediate community pickup.
             </p>
+          </div>
+          <div className="gallery-grid">
+            <Link to="/available-food?category=Cooked%20Food" className="gallery-card">
+              <img
+                src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=700&q=80"
+                alt="Cooked Food"
+              />
+              <div className="gallery-overlay">
+                <h4>Cooked Food</h4>
+                <span style={{ fontSize: '0.82rem', opacity: 0.9 }}>Hot meals &amp; catering surplus</span>
+              </div>
+            </Link>
+            <Link to="/available-food?category=Bakery" className="gallery-card">
+              <img
+                src="https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=700&q=80"
+                alt="Bakery"
+              />
+              <div className="gallery-overlay">
+                <h4>Bakery</h4>
+                <span style={{ fontSize: '0.82rem', opacity: 0.9 }}>Fresh bread &amp; pastries</span>
+              </div>
+            </Link>
+            <Link to="/available-food?category=Fruits%20%26%20Vegetables" className="gallery-card">
+              <img
+                src="https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=700&q=80"
+                alt="Fruits and Vegetables"
+              />
+              <div className="gallery-overlay">
+                <h4>Fruits &amp; Vegetables</h4>
+                <span style={{ fontSize: '0.82rem', opacity: 0.9 }}>Farm-fresh produce</span>
+              </div>
+            </Link>
+            <Link to="/available-food?category=Packaged%20Food" className="gallery-card">
+              <img
+                src="https://images.unsplash.com/photo-1586201375761-83865001e31c?auto=format&fit=crop&w=700&q=80"
+                alt="Packaged Food"
+              />
+              <div className="gallery-overlay">
+                <h4>Packaged Food</h4>
+                <span style={{ fontSize: '0.82rem', opacity: 0.9 }}>Sealed dry goods &amp; staples</span>
+              </div>
+            </Link>
           </div>
         </div>
       </section>
